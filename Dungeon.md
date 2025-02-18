@@ -32,10 +32,10 @@
       * if hp <= 0 game over (dead)
     * player does MAX damage on every hit
     * according to sample monsters are not persistent
-      * run away and the room become empty
-      * also when you "run away" you don't leave the room; so it's more of a "give up and please don't hurt me" sort of run away 😖 
+      * run away and the room becomes empty
   * flee
     * monster gets 1 free hit
+    * when you "run away" you don't leave the room; so it's more of a "give up and please don't hurt me" sort of run away 😖 
   * pick up gold (automatic)
     * current-gold += amount * loot-multiplier
     * if current-gold >= 100gp game over (win)
