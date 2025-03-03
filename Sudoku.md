@@ -1,0 +1,90 @@
+# objectives
+* write an app that can determine if all the current values in a Sudoku are valid
+  * i.e., none of the current values violate the rules of Sudoku
+  * this does not mean the puzzle is solvable
+* write code that can solve a given Sudoku
+  * this one's going to be a bit trickier and is certain to have limitations 
+  * it should be designed in a way that makes it straightforward (if not easy) to add new heuristics to apply to an unsolved Sudoku until a solution can probably be found.
+
+# rules
+* each row must have a single occurrence of numbers 1-9
+* each column must have a single occurrence of numbers 1-9
+* each block must have a single occurrence of numbers 1-9
+
+# requirements
+* <ins>`check(puzzle: char[][]): boolean`</ins>
+  * returns `true` if the provided puzzle contains only valid values; `false` if any value violates a rule
+  * array will always be 9x9 (should probably validate that just to be robust)
+  * missing values are represented by '.'
+* <ins>`solve(puzzle: char[][]): boolean`</ins>
+  * uses `check` to first confirm that the puzzle is valid
+    * internally this method should return a `SudokuPuzzle` object with all `Cell`s and `CellBlock`s populated
+    * if the puzzle is invalid return `false`
+  * iterate the `SudokuHeuristic` values until the puzzle is either solved or all rules are applied without solving the puzzle
+  * if the puzzle is solved (`solved(): boolean` should be a method of `SudokuPuzzle`) print it out (`toString()`) and return `true`
+  * otherwise return `false` and claim that "the puzzle is unsolvable" (by the current set of heuristics)
+
+# thoughts
+* the first problem is to load the data into a game-state
+  * a 9x9 array is the simplest but on its own it's very inefficient for anything but searching rows
+  * we can create extra fields which will make it faster to search columns and blocks
+* to determine validity of a game-state requires iterating the 3 rules to determine if any of them are violated
+  * once you've checked them against all 9 rows, 9 columns, and 9 cells you'll know for certain if the values are valid
+* to solve a Sudoku requires repeated application of various algorithms or heuristics
+  * any time the game-state is changed (a value is found) it is quite common to reapply ALL heuristics again
+    * this is not the most efficient way to solve a Sudoku but for a computer it should not matter
+* keeping track of possible values at the cell and block (and row and column?) level is a free performance boost as it avoids having to cycle thru all the cells in a group to determine which values for which to check
+  * it only requires a little extra bookkeeping (you have to remove a value from the possible set every time one is found)
+
+## classes
+* `Sudoku` - contains main() and perhaps some constants
+  * could also keep the game-state here or keep it in a separate `SudokuPuzzle` class to hold state (cleaner code separation)
+* `CellCoordinates` - a pair of ints (0-8) that contain the coordinates of a Cell in the Sudoku
+* `Cell` - contains coordinates of the cell along with its current value (can be null) and a set of possible values
+* `CellBlock` - contains references to 9 Cells and set of possible values for all 9 cells in the block
+* `CellRow` and `CellColumn` - overkill?
+* `SudokuRules` - enum of the 3 rules to be used to validate all rows, columns, and blocks?
+* `SolutionHeuristics` - collection (enum?) of the individual algorithms used to find unknown values in a Sudoku
+  * given a `SudokuPuzzle` a heuristic applies its specific rules to the puzzle state
+    * if it finds new values it updates the proper `Cell`s (and their associated blocks (and possibly row and column)) and returns `true`
+    * if it can't find new values it returns `false`
+  * list of heuristics from Sudoku-solving sites (https://www.sudoku-solutions.com/#tabs-2, 
+    * Naked Subsets
+      * Naked Singles - only 1 value is valid for a particular cell
+      * Naked Pairs   - 2 cells share the same possible 2 values (and ONLY those values)
+        * this also tends to "lock out" those cells for consideration for other values
+        * these work in rows, columns, and blocks
+      * Naked Triples - 3 cells share the same possible 3 values (and ONLY those values)
+      * Naked Quads   - 4 cells share the same possible 4 values (and ONLY those values)
+    * Hidden Subsets
+      * Hidden Singles
+      * Hidden Pairs
+      * Hidden Triples
+      * Hidden Quads
+    * Interactions
+      * Pointing Pairs
+      * Pointing Triples
+    * X-Wing Family
+      * X-Wing
+        * 4 cells that share 2 rows and 2 columns which all have the same possible value
+      * Swordfish
+      * Jellyfish
+    * Forced Chains
+      * XY-Wing
+      * XYZ-Wing
+  * some Sudoku-related sites
+    * https://www.sudoku-solutions.com/
+    * https://sudokuspoiler.com/sudoku/sudoku9
+    * https://leetcode.com/problems/sudoku-solver/description/ <-- looks just like this problem in many ways
+    * https://www.sudoku9x9.com/sudokusolver/
+    * https://en.wikipedia.org/wiki/Sudoku
+    * https://en.wikipedia.org/wiki/Sudoku_solving_algorithms
+      * not as informative as i had hoped; mostly the math of complexity and a brute-force solution
+    * https://www.conceptispuzzles.com/index.aspx?uri=puzzle/sudoku/techniques
+      * basic techniques that work well for humans
+    * https://sudoku.com/sudoku-rules
+      * somewhat click-heavy coverage of many of the rules
+    * https://www.puzzlesociety.com/the-solutionist/sudoku-solving-strategies
+      * X-Wing, Swordfish, Forcing Chains, XY-Wing, Naked Pairs, Hidden Pairs, Pointing Pair, Nishio
+    * https://www.sudokuonline.io/tips/advanced-sudoku-strategies
+      * describes X-Wing, Swordfish, Forcing Chains, XY-Wing, Unique Rectangle Type 1, Nishio (somewhat brute-force)
