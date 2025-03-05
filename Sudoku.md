@@ -54,43 +54,45 @@
     * if it can't find new values it returns `false`
 
 # Sudoku Solution Techniques
-  * list of heuristics from Sudoku-solving sites (https://www.sudoku-solutions.com/#tabs-2, 
-    * Naked Subsets
-      * Naked Singles - only 1 value is valid for a particular cell
-      * Naked Pairs   - 2 cells share the same possible 2 values (and ONLY those values)
-        * this also tends to "lock out" those cells for consideration for other values
-        * these work in rows, columns, and blocks
-      * Naked Triples - 3 cells share the same possible 3 values (and ONLY those values)
-      * Naked Quads   - 4 cells share the same possible 4 values (and ONLY those values)
-    * Hidden Subsets
-      * Hidden Singles
-      * Hidden Pairs
-      * Hidden Triples
-      * Hidden Quads
-    * Interactions
-      * Pointing Pairs
-      * Pointing Triples
-    * X-Wing Family
-      * X-Wing
-        * 4 cells that share 2 rows and 2 columns which all have the same possible value
-      * Swordfish
-      * Jellyfish
-    * Forced Chains
-      * XY-Wing
-      * XYZ-Wing
-  * some Sudoku-related sites
-    * https://www.sudoku-solutions.com/
-    * https://sudokuspoiler.com/sudoku/sudoku9
-    * https://leetcode.com/problems/sudoku-solver/description/ <-- looks just like this problem in many ways
-    * https://www.sudoku9x9.com/sudokusolver/
-    * https://en.wikipedia.org/wiki/Sudoku
-    * https://en.wikipedia.org/wiki/Sudoku_solving_algorithms
-      * not as informative as i had hoped; mostly the math of complexity and a brute-force solution
-    * https://www.conceptispuzzles.com/index.aspx?uri=puzzle/sudoku/techniques
-      * basic techniques that work well for humans
-    * https://sudoku.com/sudoku-rules
-      * somewhat click-heavy coverage of many of the rules
-    * https://www.puzzlesociety.com/the-solutionist/sudoku-solving-strategies
-      * X-Wing, Swordfish, Forcing Chains, XY-Wing, Naked Pairs, Hidden Pairs, Pointing Pair, Nishio
-    * https://www.sudokuonline.io/tips/advanced-sudoku-strategies
-      * describes X-Wing, Swordfish, Forcing Chains, XY-Wing, Unique Rectangle Type 1, Nishio (somewhat brute-force)
+list of heuristics from https://www.sudoku-solutions.com/#tabs-2 
+  * Naked Subsets
+    * Naked Singles - only 1 value is valid for a particular cell
+    * Naked Pairs   - 2 cells share the same possible 2 values (and ONLY those values)
+      * this also tends to "lock out" those cells for consideration for other values
+      * these work in rows, columns, and blocks
+    * Naked Triples - 3 cells share the same possible 3 values (and ONLY those values)
+    * Naked Quads   - 4 cells share the same possible 4 values (and ONLY those values)
+  * Hidden Subsets
+    * Hidden Singles - a cell in a group is the only cell with a particular possible value
+    * Hidden Pairs
+    * Hidden Triples
+    * Hidden Quads
+  * Interactions
+    * Pointing Pairs
+    * Pointing Triples
+  * X-Wing Family
+    * X-Wing
+      * 4 cells that share 2 rows and 2 columns which all have the same possible value
+    * Swordfish
+    * Jellyfish
+  * Forced Chains
+    * XY-Wing
+    * XYZ-Wing
+
+# Sudoku-related sites
+* https://hodoku.sourceforge.net/en/tech_singles.php - **EXCELLENT** algorithm reference
+* https://www.sudoku-solutions.com/
+* https://sudokuspoiler.com/sudoku/sudoku9
+* https://leetcode.com/problems/sudoku-solver/description/ <-- looks just like this problem in many ways
+* https://www.sudoku9x9.com/sudokusolver/
+* https://en.wikipedia.org/wiki/Sudoku
+* https://en.wikipedia.org/wiki/Sudoku_solving_algorithms
+  * not as informative as i had hoped; mostly the math of complexity and a brute-force solution
+* https://www.conceptispuzzles.com/index.aspx?uri=puzzle/sudoku/techniques
+  * basic techniques that work well for humans
+* https://sudoku.com/sudoku-rules
+  * somewhat click-heavy coverage of many of the rules
+* https://www.puzzlesociety.com/the-solutionist/sudoku-solving-strategies
+  * X-Wing, Swordfish, Forcing Chains, XY-Wing, Naked Pairs, Hidden Pairs, Pointing Pair, Nishio
+* https://www.sudokuonline.io/tips/advanced-sudoku-strategies
+  * describes X-Wing, Swordfish, Forcing Chains, XY-Wing, Unique Rectangle Type 1, Nishio (somewhat brute-force)
