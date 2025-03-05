@@ -29,8 +29,8 @@
   * a 9x9 array is the simplest but on its own it's very inefficient for anything but searching rows
   * we can create extra fields which will make it faster to search columns and blocks
 * to determine validity of a game-state requires iterating the 3 rules to determine if any of them are violated
-  * once you've checked them against all 9 rows, 9 columns, and 9 cells you'll know for certain if the values are valid
-* to solve a Sudoku requires repeated application of various algorithms or heuristics
+  * once you've checked them against all 9 rows, 9 columns, and 9 cells you'll know **for certain** if the puzzle is valid
+* to solve a Sudoku requires repeated application of various algorithms/heuristics/techniques
   * any time the game-state is changed (a value is found) it is quite common to reapply ALL heuristics again
     * this is not the most efficient way to solve a Sudoku but for a computer it should not matter
 * keeping track of possible values at the cell and block (and row and column?) level is a free performance boost as it avoids having to cycle thru all the cells in a group to determine which values for which to check
@@ -39,15 +39,21 @@
 ## classes
 * `Sudoku` - contains main() and perhaps some constants
   * could also keep the game-state here or keep it in a separate `SudokuPuzzle` class to hold state (cleaner code separation)
-* `CellCoordinates` - a pair of ints (0-8) that contain the coordinates of a Cell in the Sudoku
-* `Cell` - contains coordinates of the cell along with its current value (can be null) and a set of possible values
-* `CellBlock` - contains references to 9 Cells and set of possible values for all 9 cells in the block
-* `CellRow` and `CellColumn` - overkill?
-* `SudokuRules` - enum of the 3 rules to be used to validate all rows, columns, and blocks?
-* `SolutionHeuristics` - collection (enum?) of the individual algorithms used to find unknown values in a Sudoku
+* `SudokuPuzzle` - contains the 81 `Cell` objects that represent the puzzle; also they're grouped into `CellGroup`s by rows, columns, and blocks
+* `Cell` - contains coordinates of the cell along with its current value (can be null) and a set of possible values 
+  * starts with all possible values from which possibles are removed as values are found in rows, columns, and blocks
+  * possibles are cleared entirely if this cell's value is found
+* `CellCoordinates` - a pair of ints (0-8) that contain the coordinates of a Cell in the Sudoku (tried making the ints 1-based; just caused headaches)
+* `CellGroup` - contains references to 9 Cells and set of possible values for all 9 cells in the row, column, or block
+  * this class made life a LOT easier; removes need for dealing with array indexes and even multi-dimensional arrays
+  * also the order/location of cells in a BLOCK don't matter which is convenient; order in ROW and COLUMN are quite important
+* `SudokuRule` - enum of the 3 rules to be used to validate all rows, columns, and blocks
+* `SudokuSolver` - enum of the individual solution techniques used to find unknown values in a Sudoku
   * given a `SudokuPuzzle` a heuristic applies its specific rules to the puzzle state
-    * if it finds new values it updates the proper `Cell`s (and their associated blocks (and possibly row and column)) and returns `true`
+    * if it finds new values it updates the proper `Cell`s (and their associated blocks, rows, and columns) and returns `true`
     * if it can't find new values it returns `false`
+
+# Sudoku Solution Techniques
   * list of heuristics from Sudoku-solving sites (https://www.sudoku-solutions.com/#tabs-2, 
     * Naked Subsets
       * Naked Singles - only 1 value is valid for a particular cell
