@@ -18,7 +18,7 @@
   * missing values are represented by '.'
 * <ins>`solve(puzzle: char[][]): boolean`</ins>
   * uses `check` to first confirm that the puzzle is valid
-    * internally this method should return a `SudokuPuzzle` object with all `Cell`s and `CellBlock`s populated
+    * internally this method should return a `SudokuPuzzle` object with all `Cell`s and `CellGroup`s populated
     * if the puzzle is invalid return `false`
   * iterate the `SudokuHeuristic` values until the puzzle is either solved or all rules are applied without solving the puzzle
   * if the puzzle is solved (`solved(): boolean` should be a method of `SudokuPuzzle`) print it out (`toString()`) and return `true`
