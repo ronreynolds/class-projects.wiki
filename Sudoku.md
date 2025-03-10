@@ -55,19 +55,26 @@
 
 # Sudoku Solution Techniques
 list of heuristics from https://www.sudoku-solutions.com/#tabs-2 
-  * Naked Subsets
-    * Naked Singles - only 1 value is valid for a particular cell
-    * Naked Pairs   - 2 cells share the same possible 2 values (and ONLY those values)
-      * this also tends to "lock out" those cells for consideration for other values
-      * these work in rows, columns, and blocks
-    * Naked Triples - 3 cells share the same possible 3 values (and ONLY those values)
-    * Naked Quads   - 4 cells share the same possible 4 values (and ONLY those values)
+  * Simple (often called "Naked") Subsets
+    * all based on looking at each cell in a group and evaluating based on their possible values
+    * Simple Singles - only 1 value is valid for a particular cell
+      * this means you can set that cell's value
+    * Simple Pairs   - 2 cells in a group have only 2 possible (same) values
+      * this means you can remove these possibles from all other cells in the same group
+    * Simple Triples - like Simple Pairs but with 3 values and 3 cells
+    * Simple Quads   - like Simple Pairs but with 4 values and 4 cells
   * Hidden Subsets
+    * all based on looking at the possible values of a group and evaluating which cells in that group have each possible value
     * Hidden Singles - a cell in a group is the only cell with a particular possible value
-    * Hidden Pairs
+      * this means you can set that cell's value
+    * Hidden Pairs - 2 possible values are shared by only 2 cells in a group
+      * this means you can remove all other possible values from those 2 cells (this is how it's different from a Simple Pair)
     * Hidden Triples
+      * like Hidden Pairs but with 3 values and 3 cells
     * Hidden Quads
+      * like Hidden Pairs but with 4 values and 4 cells
   * Interactions
+    * based on looking at all cells with common possible values and determining if they share rows, columns, or groups
     * Pointing Pairs
     * Pointing Triples
   * X-Wing Family
